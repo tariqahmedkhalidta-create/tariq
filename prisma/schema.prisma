@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Vehicle {
+  id                 String   @id @default(cuid())
+  plateNumber        String   @unique
+  make               String
+  model              String
+  year               Int
+  color              String
+  type               String   @default("sedan")
+  status             String   @default("active")
+  registrationExpiry DateTime
+  insuranceExpiry    DateTime
+  salikBalance       Float    @default(0)
+  darbBalance        Float    @default(0)
+  odometer           Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  assignments      VehicleAssignment[]
+  tollTransactions TollTransaction[]
+  violations       TrafficViolation[]
+  maintenance      MaintenanceRecord[]
+  fuelRecords      FuelRecord[]
+  schedules        DriverSchedule[]
+  handovers        VehicleHandover[]
+}
+
+model Driver {
+  id              String   @id @default(cuid())
+  name            String
+  employeeId      String   @unique
+  phone           String
+  email           String?
+  licenseNumber   String   @unique
+  licenseExpiry   DateTime
+  licenseCategory String   @default("light")
+  nationality     String
+  status          String   @default("active")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  assignments VehicleAssignment[]
+  violations  TrafficViolation[]
+  fuelRecords FuelRecord[]
+  schedules   DriverSchedule[]
+  handovers   VehicleHandover[]
+}
+
+model VehicleAssignment {
+  id        String    @id @default(cuid())
+  vehicleId String
+  driverId  String
+  startDate DateTime
+  endDate   DateTime?
+  createdAt DateTime  @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  driver  Driver  @relation(fields: [driverId], references: [id], onDelete: Cascade)
+}
+
+model TollTransaction {
+  id        String   @id @default(cuid())
+  vehicleId String
+  system    String
+  date      DateTime
+  amount    Float
+  location  String?
+  balance   Float    @default(0)
+  createdAt DateTime @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+}
+
+model TrafficViolation {
+  id              String    @id @default(cuid())
+  vehicleId       String
+  driverId        String?
+  date            DateTime
+  type            String
+  amount          Float
+  status          String    @default("unpaid")
+  authority       String
+  referenceNumber String?
+  paidAt          DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  vehicle Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  driver  Driver?  @relation(fields: [driverId], references: [id])
+}
+
+model MaintenanceRecord {
+  id             String    @id @default(cuid())
+  vehicleId      String
+  type           String
+  date           DateTime
+  nextDueDate    DateTime?
+  nextDueMileage Int?
+  cost           Float
+  description    String?
+  vendor         String?
+  odometer       Int?
+  createdAt      DateTime  @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+}
+
+model FuelRecord {
+  id           String   @id @default(cuid())
+  vehicleId    String
+  driverId     String?
+  date         DateTime
+  liters       Float
+  costPerLiter Float
+  totalCost    Float
+  odometer     Int?
+  station      String?
+  createdAt    DateTime @default(now())
+
+  vehicle Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  driver  Driver?  @relation(fields: [driverId], references: [id])
+}
+
+model VehicleHandover {
+  id               String    @id @default(cuid())
+  vehicleId        String
+  driverId         String
+  receivedAt       DateTime
+  returnedAt       DateTime?
+  receivedOdometer Int?
+  returnedOdometer Int?
+  condition        String?
+  notes            String?
+  createdAt        DateTime  @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  driver  Driver  @relation(fields: [driverId], references: [id], onDelete: Cascade)
+}
+
+model DriverSchedule {
+  id            String    @id @default(cuid())
+  vehicleId     String
+  driverId      String
+  daysOfWeek    String    // comma-separated day numbers: "0"=Sun,"1"=Mon,...,"6"=Sat
+  startTime     String    // "08:00" 24-hour format
+  endTime       String    // "18:00" 24-hour format
+  effectiveFrom DateTime  @default(now())
+  effectiveTo   DateTime?
+  notes         String?
+  createdAt     DateTime  @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  driver  Driver  @relation(fields: [driverId], references: [id], onDelete: Cascade)
+}

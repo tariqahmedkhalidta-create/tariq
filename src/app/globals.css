@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f1f5f9;
+  --foreground: #0f172a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+:lang(ar) body,
+[dir="rtl"] body,
+[dir="rtl"] {
+  font-family: var(--font-arabic), 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media print {
+  /* Hide sidebar and nav during print */
+  aside, nav, .print\:hidden { display: none !important; }
+
+  /* Full width main content */
+  body { background: white !important; }
+  main { overflow: visible !important; }
+
+  /* Cards look clean printed */
+  .bg-white { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+
+  /* Page breaks */
+  .recharts-responsive-container { break-inside: avoid; }
+
+  /* Print title */
+  @page { margin: 1.5cm; }
+}
