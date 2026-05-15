@@ -32,6 +32,26 @@ interface DashboardData {
 
 import type { TKey } from '@/lib/i18n'
 
+const VIOLATION_TYPE_KEYS: { value: string; key: TKey }[] = [
+  { value: 'Speeding',          key: 'vtype_speeding' },
+  { value: 'Red Light',         key: 'vtype_red_light' },
+  { value: 'Illegal Parking',   key: 'vtype_parking' },
+  { value: 'Wrong Turn',        key: 'vtype_wrong_turn' },
+  { value: 'Seatbelt',          key: 'vtype_seatbelt' },
+  { value: 'Mobile Phone',      key: 'vtype_mobile' },
+  { value: 'Lane Violation',    key: 'vtype_lane' },
+  { value: 'No Registration',   key: 'vtype_no_reg' },
+  { value: 'Other',             key: 'vtype_other' },
+]
+
+const AUTHORITY_KEYS: { value: string; key: TKey }[] = [
+  { value: 'Dubai Police',      key: 'auth_dubai_police' },
+  { value: 'Abu Dhabi Police',  key: 'auth_adpolice' },
+  { value: 'Sharjah Police',    key: 'auth_shj_police' },
+  { value: 'RTA',               key: 'auth_rta' },
+  { value: 'ADJD',              key: 'auth_adjd' },
+]
+
 function statusBadge(status: string, label: string) {
   const map: Record<string, string> = {
     unpaid: 'bg-red-100 text-red-700',
@@ -193,9 +213,9 @@ export default function DashboardPage() {
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-semibold text-slate-700">{v.vehicle.plateNumber}</span>
-                      <span className="text-xs text-slate-500 truncate">{v.type}</span>
+                      <span className="text-xs text-slate-500 truncate">{(VIOLATION_TYPE_KEYS.find(k => k.value === v.type) ? tx(VIOLATION_TYPE_KEYS.find(k => k.value === v.type)!.key) : v.type)}</span>
                     </div>
-                    <p className="text-xs text-slate-400 mt-0.5">{v.authority} · {format(new Date(v.date), 'd MMM HH:mm')}{v.driver && ` · ${v.driver.name}`}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">{(AUTHORITY_KEYS.find(k => k.value === v.authority) ? tx(AUTHORITY_KEYS.find(k => k.value === v.authority)!.key) : v.authority)} · {format(new Date(v.date), 'd MMM HH:mm')}{v.driver && ` · ${v.driver.name}`}</p>
                   </div>
                   <div className="flex flex-col items-end gap-1 ml-3 flex-shrink-0">
                     <span className="text-sm font-bold text-slate-700">AED {v.amount}</span>

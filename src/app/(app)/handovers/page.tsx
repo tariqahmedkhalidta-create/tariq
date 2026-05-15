@@ -251,7 +251,9 @@ export default function HandoversPage() {
                   </td>
                   <td className="px-4 py-3">
                     {h.condition ? (
-                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">{h.condition}</span>
+                      <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">
+                        {CONDITION_KEYS.find(k => k.value === h.condition) ? tx(CONDITION_KEYS.find(k => k.value === h.condition)!.key) : h.condition}
+                      </span>
                     ) : '—'}
                   </td>
                   <td className="px-4 py-3">
