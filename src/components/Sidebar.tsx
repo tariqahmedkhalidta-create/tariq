@@ -1,11 +1,11 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import {
   LayoutDashboard, Car, Users, CreditCard,
   AlertTriangle, Wrench, Fuel, BarChart2,
-  Menu, X, ChevronRight, Calendar, Languages, ArrowRightLeft, LogOut
+  Menu, X, ChevronRight, Calendar, Languages, ArrowRightLeft
 } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
@@ -27,15 +27,8 @@ const navItems: { href: string; key: TKey; icon: React.ElementType }[] = [
 
 export default function Sidebar() {
   const pathname = usePathname()
-  const router = useRouter()
   const [mobileOpen, setMobileOpen] = useState(false)
   const { tx, lang, setLang, isRTL } = useLanguage()
-
-  async function handleLogout() {
-    await fetch('/api/auth/logout', { method: 'POST' })
-    router.push('/login')
-    router.refresh()
-  }
 
   const NavLinks = () => (
     <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
@@ -109,13 +102,6 @@ export default function Sidebar() {
           >
             <Languages size={15} className="flex-shrink-0" />
             <span>{tx('lang_toggle')}</span>
-          </button>
-          <button
-            onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold text-slate-500 hover:text-red-400 hover:bg-red-500/10 transition-colors"
-          >
-            <LogOut size={15} className="flex-shrink-0" />
-            <span>{tx('logout')}</span>
           </button>
           <div className={`text-xs ${isRTL ? 'text-right' : ''}`}>
             <p className="text-slate-600">{tx('app_footer')}</p>
