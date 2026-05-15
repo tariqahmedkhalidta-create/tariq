@@ -34,7 +34,7 @@ const EMPTY = {
   nextDueDate: '', nextDueMileage: '', cost: '', description: '', vendor: '', odometer: '',
 }
 
-function TypeBadge({ type }: { type: string }) {
+function TypeBadge({ type, txFn }: { type: string; txFn: (k: TKey) => string }) {
   const colorMap: Record<string, string> = {
     'Oil Change': 'bg-amber-100 text-amber-700',
     'Tire Rotation': 'bg-sky-100 text-sky-700',
@@ -45,7 +45,8 @@ function TypeBadge({ type }: { type: string }) {
     'Repair': 'bg-orange-100 text-orange-700',
   }
   const cls = colorMap[type] || 'bg-slate-100 text-slate-600'
-  return <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${cls}`}>{type}</span>
+  const found = TYPE_KEYS.find(k => k.value === type)
+  return <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${cls}`}>{found ? txFn(found.key) : type}</span>
 }
 
 export default function MaintenancePage() {
@@ -148,7 +149,7 @@ export default function MaintenancePage() {
               return (
                 <div key={r.id} className={`p-3 rounded-lg border text-sm ${days < 7 ? 'bg-red-50 border-red-200' : 'bg-white border-amber-200'}`}>
                   <div className="font-semibold text-slate-700">{r.vehicle.plateNumber}</div>
-                  <div className="text-slate-500 text-xs">{r.type} · due in <span className={`font-semibold ${days < 7 ? 'text-red-600' : 'text-amber-600'}`}>{days}{tx('days_abbr')}</span></div>
+                  <div className="text-slate-500 text-xs">{TYPE_KEYS.find(k => k.value === r.type) ? tx(TYPE_KEYS.find(k => k.value === r.type)!.key) : r.type} · {tx('due_in')} <span className={`font-semibold ${days < 7 ? 'text-red-600' : 'text-amber-600'}`}>{days}{tx('days_abbr')}</span></div>
                 </div>
               )
             })}
@@ -184,7 +185,7 @@ export default function MaintenancePage() {
                     <div className="font-mono font-semibold text-slate-800">{r.vehicle.plateNumber}</div>
                     <div className="text-xs text-slate-400">{r.vehicle.make} {r.vehicle.model}</div>
                   </td>
-                  <td className="px-4 py-3"><TypeBadge type={r.type} /></td>
+                  <td className="px-4 py-3"><TypeBadge type={r.type} txFn={tx} /></td>
                   <td className="px-4 py-3 text-slate-600 whitespace-nowrap">{format(new Date(r.date), 'd MMM yyyy')}</td>
                   <td className="px-4 py-3 whitespace-nowrap">
                     {r.nextDueDate ? (

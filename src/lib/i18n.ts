@@ -329,6 +329,7 @@ const en = {
   received_label: 'received',
   ph_amount: 'e.g. 400',
   ph_ref_no: 'e.g. 2024/DXB/123456',
+  due_in: 'due in',
 } as const
 
 const ar: Record<keyof typeof en, string> = {
@@ -661,6 +662,7 @@ const ar: Record<keyof typeof en, string> = {
   received_label: 'استلم',
   ph_amount: 'مثال: 400',
   ph_ref_no: 'مثال: 2024/DXB/123456',
+  due_in: 'الاستحقاق خلال',
 }
 
 export type Lang = 'en' | 'ar'

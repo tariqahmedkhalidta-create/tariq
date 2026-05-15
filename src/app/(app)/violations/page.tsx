@@ -176,6 +176,15 @@ export default function ViolationsPage() {
   const f = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm(prev => ({ ...prev, [field]: e.target.value }))
 
+  const vTypeLabel = (value: string) => {
+    const found = VIOLATION_TYPE_KEYS.find(k => k.value === value)
+    return found ? tx(found.key) : value
+  }
+  const authLabel = (value: string) => {
+    const found = AUTHORITY_KEYS.find(k => k.value === value)
+    return found ? tx(found.key) : value
+  }
+
   const statusCounts = ['unpaid', 'paid', 'contested'].reduce((acc, s) => {
     acc[s] = violations.filter(v => v.status === s).length
     return acc
@@ -251,8 +260,8 @@ export default function ViolationsPage() {
                       {format(new Date(v.date), 'HH:mm')}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-slate-700 font-medium whitespace-nowrap">{v.type}</td>
-                  <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{v.authority}</td>
+                  <td className="px-4 py-3 text-slate-700 font-medium whitespace-nowrap">{vTypeLabel(v.type)}</td>
+                  <td className="px-4 py-3 text-slate-500 whitespace-nowrap">{authLabel(v.authority)}</td>
                   <td className="px-4 py-3 font-bold text-slate-800">AED {v.amount}</td>
                   <td className="px-4 py-3 font-mono text-xs text-slate-500">{v.referenceNumber || '—'}</td>
                   <td className="px-4 py-3 text-xs text-slate-500">{v.driver?.name || '—'}</td>
