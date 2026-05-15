@@ -312,6 +312,23 @@ const en = {
 
   // Language toggle
   lang_toggle: 'عربي',
+
+  // Placeholders
+  ph_notes: 'Optional notes...',
+  ph_description: 'Additional details...',
+  ph_vendor: 'e.g. Al Nasr Garage',
+  ph_odometer_received: 'e.g. 45230',
+  ph_odometer_returned: 'e.g. 45890',
+  ph_odometer_maint: 'e.g. 75000',
+  ph_next_due_km: 'e.g. 80000',
+  ph_cost: 'e.g. 350',
+  ph_liters: 'e.g. 50',
+  ph_cost_per_liter: '2.69',
+  ph_odometer_fuel: 'e.g. 75420',
+  estimated_total: 'Estimated Total',
+  received_label: 'received',
+  ph_amount: 'e.g. 400',
+  ph_ref_no: 'e.g. 2024/DXB/123456',
 } as const
 
 const ar: Record<keyof typeof en, string> = {
@@ -627,6 +644,23 @@ const ar: Record<keyof typeof en, string> = {
   logout: 'تسجيل الخروج',
 
   lang_toggle: 'English',
+
+  // Placeholders
+  ph_notes: 'ملاحظات اختيارية...',
+  ph_description: 'تفاصيل إضافية...',
+  ph_vendor: 'مثال: مرآب النصر',
+  ph_odometer_received: 'مثال: 45230',
+  ph_odometer_returned: 'مثال: 45890',
+  ph_odometer_maint: 'مثال: 75000',
+  ph_next_due_km: 'مثال: 80000',
+  ph_cost: 'مثال: 350',
+  ph_liters: 'مثال: 50',
+  ph_cost_per_liter: '2.69',
+  ph_odometer_fuel: 'مثال: 75420',
+  estimated_total: 'الإجمالي التقديري',
+  received_label: 'استلم',
+  ph_amount: 'مثال: 400',
+  ph_ref_no: 'مثال: 2024/DXB/123456',
 }
 
 export type Lang = 'en' | 'ar'

@@ -31,17 +31,17 @@ export default function ReportsPage() {
   }, [])
 
   if (loading) return <ReportsSkeleton />
-  if (!data) return <div className="p-8 text-red-500">Failed to load report data.</div>
+  if (!data) return <div className="p-8 text-red-500">{tx('failed_load')}</div>
 
   const { monthlyCosts } = data
   const lastMonth = monthlyCosts[monthlyCosts.length - 1] || { fuel: 0, maintenance: 0, violations: 0, tolls: 0 }
   const totalLastMonth = lastMonth.fuel + lastMonth.maintenance + lastMonth.violations + lastMonth.tolls
 
   const pieData = [
-    { name: 'Fuel', value: monthlyCosts.reduce((s, m) => s + m.fuel, 0) },
-    { name: 'Maintenance', value: monthlyCosts.reduce((s, m) => s + m.maintenance, 0) },
-    { name: 'Violations', value: monthlyCosts.reduce((s, m) => s + m.violations, 0) },
-    { name: 'Tolls', value: monthlyCosts.reduce((s, m) => s + m.tolls, 0) },
+    { name: tx('fuel_label'), value: monthlyCosts.reduce((s, m) => s + m.fuel, 0) },
+    { name: tx('maintenance_label'), value: monthlyCosts.reduce((s, m) => s + m.maintenance, 0) },
+    { name: tx('violations_label'), value: monthlyCosts.reduce((s, m) => s + m.violations, 0) },
+    { name: tx('tolls_label'), value: monthlyCosts.reduce((s, m) => s + m.tolls, 0) },
   ].filter(d => d.value > 0)
 
   const totalAll = pieData.reduce((s, d) => s + d.value, 0)

@@ -233,11 +233,11 @@ export default function MaintenancePage() {
           </div>
           <div>
             <label className={labelCls}>{tx('cost_aed')} *</label>
-            <input type="number" value={form.cost} onChange={f('cost')} placeholder="e.g. 350" className={inputCls} />
+            <input type="number" value={form.cost} onChange={f('cost')} placeholder={tx('ph_cost')} className={inputCls} />
           </div>
           <div>
             <label className={labelCls}>{tx('odometer')} (km)</label>
-            <input type="number" value={form.odometer} onChange={f('odometer')} placeholder="e.g. 75000" className={inputCls} />
+            <input type="number" value={form.odometer} onChange={f('odometer')} placeholder={tx('ph_odometer_maint')} className={inputCls} />
           </div>
           <div>
             <label className={labelCls}>{tx('next_due')}</label>
@@ -245,15 +245,15 @@ export default function MaintenancePage() {
           </div>
           <div>
             <label className={labelCls}>{tx('next_due_km')}</label>
-            <input type="number" value={form.nextDueMileage} onChange={f('nextDueMileage')} placeholder="e.g. 80000" className={inputCls} />
+            <input type="number" value={form.nextDueMileage} onChange={f('nextDueMileage')} placeholder={tx('ph_next_due_km')} className={inputCls} />
           </div>
           <div>
             <label className={labelCls}>{tx('vendor')}</label>
-            <input type="text" value={form.vendor} onChange={f('vendor')} placeholder="e.g. Al Nasr Garage" className={inputCls} />
+            <input type="text" value={form.vendor} onChange={f('vendor')} placeholder={tx('ph_vendor')} className={inputCls} />
           </div>
           <div className="col-span-2">
             <label className={labelCls}>{tx('notes')}</label>
-            <textarea value={form.description} onChange={f('description')} rows={2} placeholder="Additional details..." className={`${inputCls} resize-none`} />
+            <textarea value={form.description} onChange={f('description')} rows={2} placeholder={tx('ph_description')} className={`${inputCls} resize-none`} />
           </div>
         </div>
         <div className={`flex justify-end gap-2 mt-6 pt-4 border-t border-slate-100 ${isRTL ? 'flex-row-reverse' : ''}`}>

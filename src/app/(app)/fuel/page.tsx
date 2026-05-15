@@ -193,11 +193,11 @@ export default function FuelPage() {
           </div>
           <div>
             <label className={labelCls}>{tx('liters')} *</label>
-            <input type="number" step="0.1" value={form.liters} onChange={f('liters')} placeholder="e.g. 50" className={inputCls} />
+            <input type="number" step="0.1" value={form.liters} onChange={f('liters')} placeholder={tx('ph_liters')} className={inputCls} />
           </div>
           <div>
             <label className={labelCls}>{tx('cost_per_liter')} *</label>
-            <input type="number" step="0.01" value={form.costPerLiter} onChange={f('costPerLiter')} placeholder="2.69" className={inputCls} />
+            <input type="number" step="0.01" value={form.costPerLiter} onChange={f('costPerLiter')} placeholder={tx('ph_cost_per_liter')} className={inputCls} />
           </div>
           <div>
             <label className={labelCls}>{tx('station')}</label>
@@ -208,11 +208,11 @@ export default function FuelPage() {
           </div>
           <div>
             <label className={labelCls}>{tx('odometer')} (km)</label>
-            <input type="number" value={form.odometer} onChange={f('odometer')} placeholder="e.g. 75420" className={inputCls} />
+            <input type="number" value={form.odometer} onChange={f('odometer')} placeholder={tx('ph_odometer_fuel')} className={inputCls} />
           </div>
           <div className="col-span-2 bg-sky-50 border border-sky-200 rounded-lg p-3">
             <p className="text-sm text-sky-700">
-              <span className="font-semibold">Estimated Total: AED {estimatedTotal}</span>
+              <span className="font-semibold">{tx('estimated_total')}: AED {estimatedTotal}</span>
             </p>
           </div>
         </div>

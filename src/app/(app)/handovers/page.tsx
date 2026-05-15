@@ -302,7 +302,7 @@ export default function HandoversPage() {
             <label className={labelCls}>{tx('received_odometer')}</label>
             <input type="number" value={checkoutForm.receivedOdometer}
               onChange={e => setCheckoutForm(p => ({ ...p, receivedOdometer: e.target.value }))}
-              placeholder="e.g. 45230" className={inputCls} />
+              placeholder={tx('ph_odometer_received')} className={inputCls} />
           </div>
           <div>
             <label className={labelCls}>{tx('condition')}</label>
@@ -315,7 +315,7 @@ export default function HandoversPage() {
           <div className="col-span-2">
             <label className={labelCls}>{tx('notes')}</label>
             <textarea value={checkoutForm.notes} onChange={e => setCheckoutForm(p => ({ ...p, notes: e.target.value }))}
-              rows={2} placeholder="Optional notes..." className={`${inputCls} resize-none`} />
+              rows={2} placeholder={tx('ph_notes')} className={`${inputCls} resize-none`} />
           </div>
         </div>
         <div className={`flex justify-end gap-2 mt-6 pt-4 border-t border-slate-100 ${isRTL ? 'flex-row-reverse' : ''}`}>
@@ -333,7 +333,7 @@ export default function HandoversPage() {
           <>
             <div className="bg-slate-50 rounded-lg p-3 mb-4 text-sm">
               <p className="font-semibold text-slate-700">{checkinModal.vehicle.plateNumber} — {checkinModal.vehicle.make} {checkinModal.vehicle.model}</p>
-              <p className="text-slate-500 text-xs mt-0.5">{checkinModal.driver.name} · received {format(new Date(checkinModal.receivedAt), 'd MMM yyyy HH:mm')}</p>
+              <p className="text-slate-500 text-xs mt-0.5">{checkinModal.driver.name} · {tx('received_label')} {format(new Date(checkinModal.receivedAt), 'd MMM yyyy HH:mm')}</p>
             </div>
             <div className="space-y-4">
               <div>
@@ -345,7 +345,7 @@ export default function HandoversPage() {
                 <label className={labelCls}>{tx('returned_odometer')}</label>
                 <input type="number" value={checkinForm.returnedOdometer}
                   onChange={e => setCheckinForm(p => ({ ...p, returnedOdometer: e.target.value }))}
-                  placeholder="e.g. 45890" className={inputCls} />
+                  placeholder={tx('ph_odometer_returned')} className={inputCls} />
               </div>
               <div>
                 <label className={labelCls}>{tx('notes')}</label>

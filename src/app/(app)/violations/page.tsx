@@ -336,11 +336,11 @@ export default function ViolationsPage() {
           </div>
           <div>
             <label className={labelCls}>{tx('amount_aed')} *</label>
-            <input type="number" value={form.amount} onChange={f('amount')} placeholder="e.g. 400" className={inputCls} />
+            <input type="number" value={form.amount} onChange={f('amount')} placeholder={tx('ph_amount')} className={inputCls} />
           </div>
           <div>
             <label className={labelCls}>{tx('ref_no')}</label>
-            <input type="text" value={form.referenceNumber} onChange={f('referenceNumber')} placeholder="e.g. 2024/DXB/123456" className={inputCls} />
+            <input type="text" value={form.referenceNumber} onChange={f('referenceNumber')} placeholder={tx('ph_ref_no')} className={inputCls} />
           </div>
           <div>
             <label className={labelCls}>{tx('status')}</label>
